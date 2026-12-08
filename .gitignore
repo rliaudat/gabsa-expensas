@@ -1,0 +1,38 @@
+# Dependencias
+node_modules/
+.pnp/
+.pnp.js
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Env y secretos — NUNCA commitear credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+amplify_outputs*.json
+.aws/
+
+# Datos reales de barrios (nunca en el repo)
+data/real/
+*.xlsx
+*.csv
+!docs/**/*.example.*
+
+# Logs y temporales
+*.log
+.DS_Store
+.idea/
+.vscode/
+coverage/
