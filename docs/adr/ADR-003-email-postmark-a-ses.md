@@ -9,6 +9,13 @@ Hoy el envío de email usa Postmark. Se evalúa migrar a **Amazon SES por costo*
 manda cupones/recibos y recordatorios por email (además de WhatsApp vía Nexo), así que el
 proveedor de email importa.
 
+**Herencia de HolaGabi (2026-12-09):** el BFF ya tiene Postmark integrado, con skills de agente
+(`.agents/skills/postmark/`) y ADR-007 propio. Reglas duras a conservar en cualquier adapter de
+email: webhooks Postmark autentican con **Basic Auth / IP allowlist** (no HMAC); auth falla →
+**`401` no `403`** (un `403` hace que Postmark **corte los reintentos**); payload permanentemente
+inválido pero autenticado → persistir dead-letter redactado + `200`; nunca PII (`sender`,
+`body_text`) en lo redacted; idempotencia por `UNIQUE(provider, event_id)`.
+
 ## Opciones
 
 | Opción | A favor | En contra |

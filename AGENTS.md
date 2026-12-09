@@ -44,6 +44,27 @@ Estas reglas son del sistema, no sugerencias. Un agente que las viola está roto
 7. **Responsabilidad legal/fiscal del administrador.** El controller de compliance (Ley 941,
    AFIP) y el audit trail no son opcionales.
 
+## Modelo de roles y forma de trabajo (heredado de HolaGabi)
+
+El detalle completo está en `docs/08-forma-de-trabajo.md`. Lo esencial:
+
+- **Roles:** **Dueño (Rodrigo)** aprueba activaciones, migraciones y deploys. **Controller /
+  arquitecto / revisor** produce los prompts y **revisa planes y PRs** antes de implementar
+  (en HolaGabi lo hace ChatGPT/Codex). **Dev agents** ejecutan **solo prompts aprobados**. Los
+  planes son advisory hasta que el controller los valida.
+- **Git:** nunca commitear/pushear a `main` (ni docs). Branch desde `origin/main`, **un concern
+  por PR**, listar archivos esperados antes de codear. Todo cambio va por PR.
+- **Contratos primero:** los endpoints se diseñan como contratos markdown con **dos compuertas**
+  (APPROVED para implementar + Frontend consumption APPROVED aparte). **Sin contrato aprobado no
+  hay implementación.** `gabsa-expensas` es dueño de sus contratos; `gabsa-nexo-web` solo consume
+  los aprobados.
+- **Integraciones** (banco, AFIP, WhatsApp, email, medios de pago): patrón **adapter** (un
+  handler por proveedor, devuelve result no throw, auth antes de procesar, idempotencia por
+  `UNIQUE(provider,event_id)`, nunca PII en logs/redacted).
+- **Ciclo de vida nunca colapsado:** `CODE READY → MERGED → DEPLOYED → PROD SMOKED → CLOSED`.
+- **Stack heredado:** Deno/TypeScript + Supabase (Edge Functions + Postgres + RLS); email
+  Postmark; `deno check`/`deno lint`/`bash -n` antes de declarar completado.
+
 ## Mapa del repo
 
 | Ruta | Qué contiene |
@@ -57,6 +78,8 @@ Estas reglas son del sistema, no sugerencias. Un agente que las viola está roto
 | `docs/05-plan-mvp.md` | Plan de construcción por fases (piloto 294 lotes, shadow-first). |
 | `docs/06-job-aysa.md` | Job de carga de AySA por UF (contrato de import ya capturado). |
 | `docs/07-alcance-y-pendientes.md` | Qué de Octavo está reversado al centavo vs solo mapeado vs sin explorar. |
+| `docs/08-forma-de-trabajo.md` | Modelo operativo heredado de HolaGabi: roles (controller + devs), git, contratos, integraciones, testing, stack. |
+| `docs/contracts/` | Gobernanza y template de contratos de API (modelo de dos compuertas). |
 | `docs/adr/` | Decisiones de arquitectura con su porqué (hosting, repo/front, email). |
 
 El **whiteboard** de la arquitectura (visual):

@@ -23,9 +23,13 @@ a 28 barrios con histórico + audit trail append-only.
 
 ## Decisión
 
-Pendiente (discutir Supabase vs Amplify). **Mandato de diseño:** abstraer la capa de datos
-detrás de interfaces/repositorios para que cambiar de host sea config, no refactor. Para un
-sistema financiero, backups con point-in-time recovery son requisito antes de productivo.
+Pendiente (discutir Supabase vs Amplify). **Dato nuevo (2026-12-09):** el BFF de HolaGabi
+(`gestion-barrios-bff`) ya corre sobre **Supabase** (Postgres + Edge Functions + Deno + RLS).
+Elegir Supabase hereda stack, tooling y convenciones (ver `docs/08-forma-de-trabajo.md`) — lo
+que inclina fuerte la balanza a **Supabase** por consistencia con el ecosistema, más que a
+Amplify. **Mandato de diseño:** abstraer la capa de datos detrás de interfaces/repositorios para
+que cambiar de host sea config, no refactor. Para un sistema financiero, backups con
+point-in-time recovery son requisito antes de productivo.
 
 ## Consecuencias
 
