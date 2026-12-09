@@ -92,15 +92,20 @@ https://claude.ai/artifact/XoSp6RiogzeDShRmbHmz7F
   Octavo, sin intervención* (`docs/05-plan-mvp.md`).
 - **Golden tests primero.** El núcleo determinístico se construye con tests golden sobre
   datos reales del barrio piloto antes de la capa de agentes.
-- **Capa de datos y de email portables.** Postgres y proveedor de email todavía no están
-  decididos (`docs/adr/`): abstraer detrás de interfaces para que el host sea un cambio de
-  config, no un refactor.
+- **Capa de datos y de email portables.** Datos en **Supabase** (decidido); el proveedor de
+  email sigue abierto (`docs/adr/`). Igual, abstraer datos y email detrás de interfaces para que
+  un cambio de host/proveedor sea config, no un refactor.
 - Idioma del dominio y de la doc: **español** (términos del negocio: expensas, cupón, UF,
   prorrateo, consorcio).
 
-## Decisiones abiertas (ver `docs/adr/`)
+## Decisiones (ver `docs/adr/`)
 
-- **Postgres host:** Supabase vs Amplify Gen 2 — sin cerrar. Diseñar portable.
-- **Email:** migración de Postmark → Amazon SES por costo — sin cerrar. Diseñar portable.
-- **Encuadre de producto:** módulo de Nexo vs producto propio vendible a otras
-  administradoras. Repo propio deja ambas puertas abiertas.
+- ✅ **Datos / host:** **Supabase** (Postgres + RLS), como el BFF (ADR-001). PITR al pasar a
+  producción. Capa de datos portable igual.
+- ✅ **Runtime / formato:** **Deno** + Supabase Edge Functions; **`deno fmt`** + `deno lint`
+  (ADR-004).
+- ✅ **Repo / front:** repo propio; front reusa `gabsa-nexo-web` (ADR-002).
+- 🔶 **Email:** migración de Postmark → Amazon SES por costo — **abierto**. Diseñar portable
+  (adapter). Reglas de webhook Postmark heredadas (ADR-003).
+- 🔶 **Encuadre de producto:** módulo de Nexo vs producto propio vendible a otras
+  administradoras — abierto. Repo propio deja ambas puertas abiertas.

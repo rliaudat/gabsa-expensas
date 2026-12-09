@@ -172,10 +172,8 @@ y qué no ("revisé el diff remoto de #N" solo si un comando lo trajo de verdad)
   completado.
 - **Sin** NestJS, Kafka, microservicios, RAG en fase 1. Backend aburrido.
 
-### [DECISIÓN PENDIENTE] para `gabsa-expensas`
+### Decisiones cerradas (2026-12-09)
 
-- **Runtime:** ¿Deno + Supabase Edge Functions como el BFF (recomendado, para heredar tooling y
-  convenciones), u otra cosa? Esto se cruza con ADR-001 (Supabase vs Amplify): el stack heredado
-  es **Supabase**, lo que inclina la balanza a Supabase por consistencia.
-- **Formato:** no hay Prettier/Biome que heredar (el BFF usa Deno). Propuesta: **`deno fmt`** como
-  estándar. A confirmar.
+- **Runtime:** ✅ **Deno + Supabase Edge Functions**, como el BFF (ADR-004).
+- **Datos / host:** ✅ **Supabase** (Postgres + RLS) (ADR-001). PITR al pasar a producción.
+- **Formato:** ✅ **`deno fmt`** + `deno lint` (ADR-004). Capa de datos y email portables igual.

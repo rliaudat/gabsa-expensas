@@ -1,7 +1,7 @@
 # ADR-001 · Hosting y Postgres
 
-- **Estado:** Propuesto / **abierto** (host de Postgres sin decidir).
-- **Fecha:** 2026-12-08.
+- **Estado:** **Aceptado** — Postgres en **Supabase** (2026-12-09). PITR como sub-pendiente para producción.
+- **Fecha:** 2026-12-08 (decidido 2026-12-09).
 
 ## Contexto
 
@@ -23,7 +23,7 @@ a 28 barrios con histórico + audit trail append-only.
 
 ## Decisión
 
-Pendiente (discutir Supabase vs Amplify). **Dato nuevo (2026-12-09):** el BFF de HolaGabi
+**Decidido (2026-12-09): Supabase.** El BFF de HolaGabi
 (`gestion-barrios-bff`) ya corre sobre **Supabase** (Postgres + Edge Functions + Deno + RLS).
 Elegir Supabase hereda stack, tooling y convenciones (ver `docs/08-forma-de-trabajo.md`) — lo
 que inclina fuerte la balanza a **Supabase** por consistencia con el ecosistema, más que a
