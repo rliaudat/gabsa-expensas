@@ -1,7 +1,7 @@
 # ADR-003 · Email: Postmark → Amazon SES
 
-- **Estado:** Propuesto / **abierto**.
-- **Fecha:** 2026-12-08.
+- **Estado:** **Decidido (2026-12-09):** Postmark (vía Nexo) por ahora; SES detrás del adapter cuando el volumen lo justifique.
+- **Fecha:** 2026-12-08 (decidido 2026-12-09).
 
 ## Contexto
 
@@ -25,9 +25,15 @@ inválido pero autenticado → persistir dead-letter redactado + `200`; nunca PI
 
 ## Decisión
 
-Pendiente. **Mandato de diseño:** abstraer el envío de email detrás de una interfaz
-(`EmailProvider`) con una implementación por proveedor, para que la migración sea config.
-Manejar bounces/complaints y plantillas de forma agnóstica al proveedor.
+**Postmark ahora**, reusando el envío que ya tiene Nexo (deliverability, bounces/complaints e
+inbound ya construidos; además el piloto ni manda mails). **SES más adelante**, solo si el
+volumen de producción lo justifica — no migrar preventivamente: la deliverability de documentos
+de plata pesa más que el ahorro temprano. Como se eligió **Supabase (no AWS)**, SES ya no aporta
+consistencia de stack; queda solo el argumento de costo a volumen.
+
+**Mandato de diseño:** abstraer el envío de email detrás de una interfaz (`EmailProvider`) con
+una implementación por proveedor, para que la migración sea config. Manejar bounces/complaints y
+plantillas de forma agnóstica al proveedor.
 
 ## Consecuencias
 
