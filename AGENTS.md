@@ -15,6 +15,9 @@ ya reverso-ingenierado y validado al centavo contra datos reales.
   excepciones.** Ver `docs/00-vision.md` y `docs/01-arquitectura-agentica.md`.
 - Piloto: **un barrio de 294 lotes**, en modo *shadow-first* (corre en paralelo a Octavo
   antes de tocar nada real).
+- **Alcance del discovery:** el reverso-ingenierado al centavo cubre **solo el módulo de
+  expensas / núcleo financiero**. El resto de Octavo está apenas mapeado o sin explorar —
+  reemplazar Octavo entero requiere más discovery. Ver `docs/07-alcance-y-pendientes.md`.
 
 ## Reglas no negociables (guardrails)
 
@@ -53,6 +56,7 @@ Estas reglas son del sistema, no sugerencias. Un agente que las viola está roto
 | `docs/04-normativa.md` | Retenciones AFIP RG 830 + documento Ley 941 CABA. |
 | `docs/05-plan-mvp.md` | Plan de construcción por fases (piloto 294 lotes, shadow-first). |
 | `docs/06-job-aysa.md` | Job de carga de AySA por UF (contrato de import ya capturado). |
+| `docs/07-alcance-y-pendientes.md` | Qué de Octavo está reversado al centavo vs solo mapeado vs sin explorar. |
 | `docs/adr/` | Decisiones de arquitectura con su porqué (hosting, repo/front, email). |
 
 El **whiteboard** de la arquitectura (visual):
